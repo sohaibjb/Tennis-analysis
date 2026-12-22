@@ -1,4 +1,11 @@
-# Tennis Match Analysis
+<h1 align="center"><img src="web/app/icon.svg" alt="" width="46" height="46" align="absmiddle"> RallyScope</h1>
+
+<p align="center">
+  <strong><a href="https://rallyscope.vercel.app/">Open the live web app</a></strong> ·
+  <a href="MODAL_SETUP.md">Setup guide</a>
+</p>
+
+Replay a tennis rally, follow both players on the court map, and jump to individual shots to compare speed and distance.
 
 <p align="center">
   <a href="demo/vid1_annotated.mp4">
@@ -6,15 +13,17 @@
   </a>
 </p>
 
-Turns tennis footage — a recorded video **or** a live stream — into an annotated feed:
+## Tennis match analysis
 
-- detects and tracks both players (YOLO26 + ByteTrack), ignoring umpire, ball kids and crowd
-- detects the ball (YOLO26) and fills short gaps by interpolation
-- finds the 14 court keypoints (ResNet50) and fits an image → court homography every frame
-- maps players and ball onto a top-down **mini court**
-- measures each player's **speed, top speed, average speed and distance covered**
-- detects **hits** and estimates **shot speed**
-- writes an annotated video, per-frame tracks (JSON lines), a shot list (CSV) and a match summary (JSON)
+The [web dashboard](web/) includes an interactive demo. The Python pipeline supports recordings and live streams.
+
+- Track both players with YOLO26 and ByteTrack while filtering out the umpire, ball kids and crowd.
+- Detect the ball with YOLO26 and fill short gaps by interpolation.
+- Locate 14 court keypoints with ResNet50 and map each frame to court coordinates.
+- Follow the players and ball on a top-down **mini court**.
+- Compare each player's **current speed, top speed, average speed and distance covered**.
+- Detect **hits** and estimate **shot speed**.
+- Export an annotated video, per-frame tracks (JSON Lines), a shot list (CSV) and a match summary (JSON).
 
 Click the preview to open the full annotated output video.
 
