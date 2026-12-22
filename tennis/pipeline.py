@@ -128,6 +128,7 @@ class TennisPipeline:
                                                       rec.H).reshape(2)
         for side, m in self.motion.items():
             rec.speed_kmh[side] = m.update(rec.t, rec.player_court.get(side))
+            rec.distance_m[side] = m.distance_m
         rec.hits = list(self.shots.update(rec))
         if self.annotator is not None:
             rec.annotated = self.annotator.draw(rec, self)

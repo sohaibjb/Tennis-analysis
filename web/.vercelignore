@@ -1,0 +1,9 @@
+.env*
+.local-checks
+tests
+test-results
+playwright-report
+playwright.config.ts
+*.tsbuildinfo
+node_modules
+.next

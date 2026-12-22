@@ -24,3 +24,17 @@ data/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Web app and local deployment tools
+.modal-env/
+.vercel/
+.env*
+!.env.example
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+test-results/
+.local-checks/
+Ultralytics/

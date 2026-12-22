@@ -47,6 +47,7 @@ class FrameRecord:
     hits: list = field(default_factory=list)           # hits confirmed while finalizing this frame
     timings_ms: dict = field(default_factory=dict)
     annotated: np.ndarray | None = None
+    distance_m: dict = field(default_factory=dict)
 
 
 # --------------------------------------------------------------------------- players
