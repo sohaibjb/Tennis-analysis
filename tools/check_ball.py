@@ -38,7 +38,7 @@ def main():
         weights, classes = b["weights"], b.get("classes")
         print(f"Ball model: YOUR weights {b['weights']}")
     else:
-        weights, classes = b.get("fallback_weights", "yolo26s.pt"), b.get("fallback_classes")
+        weights, classes = b.get("fallback_weights", "weights/yolo26s.pt"), b.get("fallback_classes")
         print(f"Ball model: {b['weights']} NOT FOUND -> public fallback {weights} {classes}.")
         print("  The public model often misses tennis balls. Put a trained ball model at that path for real results.")
     model = YOLO(weights)

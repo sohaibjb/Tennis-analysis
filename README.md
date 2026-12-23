@@ -57,7 +57,7 @@ On a server without a screen, replace `opencv-python` with `opencv-python-headle
 | `weights/keypoints_resnet50.pth` | ResNet50 | torchvision `resnet50` with `fc = Linear(2048, 28)`, saved as a `state_dict` **or** a whole model |
 
 **B. You don't have them yet: run anyway.**
-- Missing player / ball weights fall back automatically to the public COCO model `yolo26s.pt`
+- Missing player / ball weights fall back automatically to the public COCO model `weights/yolo26s.pt`
   (downloaded on first run; classes `person` and `sports ball`). A warning is printed.
 - Missing keypoint weights: for a fixed camera, click the 4 court corners once:
   ```bash

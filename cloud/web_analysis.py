@@ -36,17 +36,17 @@ def analyze(source: Path, output: Path, weights: Path, progress, device="cpu"):
         if src.width < src.height:
             raise InvalidClip("Use a landscape clip with both baselines visible.")
         cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
-        for model in cfg["models"].values():
-            model["weights"] = str(weights / Path(model["weights"]).name)
-        players = cfg["models"]["players"]
-        # The CLI keeps the public player model at the repository root.
-        fallback = weights / "yolo26s.pt"
-        if weights == ROOT / "weights":
-            fallback = ROOT / "yolo26s.pt"
-        players["fallback_weights"] = str(fallback)
         for role, model in cfg["models"].items():
-            if not Path(model["weights"]).is_file() and not (role == "players" and fallback.is_file()):
-                raise RuntimeError(f"Missing weights for {role}")
+            for key in ("weights", "fallback_weights"):
+                if model.get(key):
+                    model[key] = str(weights / Path(model[key]).name)
+            if Path(model["weights"]).is_file():
+                continue
+            # The web worker requires trained ball and court models.
+            fallback = model.get("fallback_weights")
+            if role == "players" and fallback and Path(fallback).is_file():
+                continue
+            raise RuntimeError(f"Missing weights for {role}")
         progress("Loading models", 5)
         models = build_models(cfg, device)
         draw = {**cfg["draw"], "mini_court": False, "stats": False, "keypoints": False}

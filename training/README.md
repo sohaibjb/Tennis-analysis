@@ -11,7 +11,7 @@ More frames from your own footage, labelled the same way, give the biggest impro
 
 ```bash
 python training/train_yolo.py --data datasets/tennis-ball-detection-6/data.yaml \
-    --out weights/ball_yolo26.pt --model yolo26s.pt --imgsz 1280 --epochs 100
+    --out weights/ball_yolo26.pt --model weights/yolo26s.pt --imgsz 1280 --epochs 100
 ```
 
 ## 2. Player detector (YOLO26)
@@ -22,7 +22,7 @@ dataset works (Roboflow Universe has several), or label ~300 frames of your own 
 
 ```bash
 python training/train_yolo.py --data datasets/tennis-players/data.yaml \
-    --out weights/players_yolo26.pt --model yolo26s.pt --imgsz 640 --epochs 60
+    --out weights/players_yolo26.pt --model weights/yolo26s.pt --imgsz 640 --epochs 60
 ```
 
 ## 3. Court keypoints (ResNet50, 14 points)

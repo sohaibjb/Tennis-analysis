@@ -8,7 +8,7 @@ Dataset: YOLO format with a data.yaml (Roboflow "Download dataset -> YOLOv8/YOLO
   # players
   python training/train_yolo.py --data datasets/tennis-players/data.yaml --out weights/players_yolo26.pt --imgsz 640 --epochs 60
 
-Start from yolo26s.pt (default) or yolo26m.pt on a good GPU; yolo26n.pt for CPU / quick tests.
+Start from weights/yolo26s.pt (default) or weights/yolo26m.pt on a good GPU; weights/yolo26n.pt for CPU / quick tests.
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", required=True, help="path to data.yaml")
     ap.add_argument("--out", required=True, help="where to copy best.pt, e.g. weights/ball_yolo26.pt")
-    ap.add_argument("--model", default="yolo26s.pt", help="starting weights (auto-downloaded)")
+    ap.add_argument("--model", default="weights/yolo26s.pt", help="starting weights (auto-downloaded)")
     ap.add_argument("--epochs", type=int, default=100)
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--batch", type=int, default=-1, help="-1 = auto batch size for your GPU")

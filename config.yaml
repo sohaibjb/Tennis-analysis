@@ -7,14 +7,14 @@ models:
     imgsz: 640
     classes: null                # null = every class the model has; or e.g. [player] / [person]
     tracker: bytetrack.yaml      # or botsort.yaml (Ultralytics built-ins)
-    fallback_weights: yolo26s.pt # used if `weights` is missing (public COCO model, auto-downloaded)
+    fallback_weights: weights/yolo26s.pt # used if `weights` is missing (public COCO model, auto-downloaded)
     fallback_classes: [person]
   ball:                          # Ultralytics YOLO26, trained on the tennis ball
     weights: weights/ball_yolo26.pt
     conf: 0.10                   # keep low: small fast object, gaps are interpolated anyway
     imgsz: 640                  # larger input helps tiny balls; use the size you trained with
     classes: null
-    fallback_weights: yolo26s.pt # COCO "sports ball": finds the ball far less often than a trained model
+    fallback_weights: weights/yolo26s.pt # COCO "sports ball": finds the ball far less often than a trained model
     fallback_classes: [sports ball]
   keypoints:                     # ResNet50 regressing 14 court points (fc -> 28 outputs)
     weights: weights/keypoints_resnet50.pth

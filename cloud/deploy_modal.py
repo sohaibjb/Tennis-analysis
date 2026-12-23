@@ -56,7 +56,7 @@ def main():
     parser.add_argument("--gpu", action="store_true", help="request an NVIDIA L4 instead of CPU processing")
     args = parser.parse_args()
     player = ROOT / "weights/players_yolo26.pt"
-    files = [player if player.exists() else ROOT / "yolo26s.pt",
+    files = [player if player.exists() else ROOT / "weights/yolo26s.pt",
              ROOT / "weights/ball_yolo26.pt", ROOT / "weights/keypoints_resnet50.pth"]
     if not args.code_only:
         for path in files:
