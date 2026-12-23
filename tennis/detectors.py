@@ -189,7 +189,7 @@ class CourtKeypointModel:
 
 
 class ManualCourt:
-    """Court keypoints from 4 corners clicked once (see calibrate_court.py).
+    """Court keypoints from 4 corners clicked once (see tools/calibrate_court.py).
 
     Replaces the keypoint model for a fixed camera: the 4 doubles corners (far-left,
     far-right, near-left, near-right) define the homography, and all 14 points are

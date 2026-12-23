@@ -7,6 +7,7 @@ import { shotsCSV, type Analysis, type Match } from "../lib/match";
 import { Court, Replay } from "./replay";
 import { Stats, Timeline } from "./stats";
 import Upload from "./upload";
+import { LocalSetup, LocalSetupLink } from "./local-setup";
 
 function ExportMenu({ match }: { match: Match }) {
   const menu = useRef<HTMLDetailsElement>(null);
@@ -102,6 +103,10 @@ export default function Dashboard({ demo, connected }: { demo: Analysis; connect
         <ExportMenu key={match.video} match={match}/>
       </div>
       {!match.demo && <p className="file-name">{match.name} · Download your results within an hour.</p>}
+      <div className="demo-note">
+        <span>This demo works best with short, clear clips. Blur or compression can make the tracker lose the ball.</span>
+        <LocalSetupLink />
+      </div>
       <motion.div key={match.video} initial={{ opacity: 0.8, y: 5 }} animate={{ opacity: 1, y: 0 }} className="dashboard">
         <Replay match={match} video={video} time={time} tick={setTime} seek={seek}/>
         <Court samples={analysis.samples} time={time}/>
@@ -119,6 +124,7 @@ export default function Dashboard({ demo, connected }: { demo: Analysis; connect
           <p>Play the demo to follow the ball and both players. Switch to Paths to see where each player moved during the rally.</p>
           <p>Pick a shot to pause at contact. Compare speed and distance over time, or export the video and data.</p>
           <p>For your own analysis, use a landscape MP4 with both baselines visible. Processing requires the site owner’s analysis key. The replay is silent.</p>
+          <LocalSetup />
           <div className="actions"><button className="ghost" onClick={tryDemo}><Play size={16}/>Try demo</button>
             <button className="primary" onClick={() => setDialog("upload")}><UploadIcon size={17}/>Upload video</button></div>
         </>}

@@ -5,7 +5,7 @@ import time
 
 import modal
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 VOLUME = "tennis-analysis-models"
 app = modal.App("tennis-analysis")
 models = modal.Volume.from_name(VOLUME)
@@ -18,7 +18,7 @@ worker_image = (
     .pip_install("torch==2.7.1", "torchvision==0.22.1", "ultralytics==8.4.177",
                  "opencv-python==4.12.0.88", "numpy==2.2.6", "lap==0.5.13", "pyyaml", "httpx")
     .env({"YOLO_AUTOINSTALL": "false", "OPENCV_FFMPEG_CAPTURE_OPTIONS": "protocol_whitelist;file"})
-    .add_local_python_source("tennis", "main", "web_analysis")
+    .add_local_python_source("tennis", "main", "cloud.web_analysis")
     .add_local_file(ROOT / "config.yaml", "/root/config.yaml")
 )
 
@@ -35,7 +35,7 @@ def process(job_id: str, urls: dict):
     import tempfile
 
     import httpx
-    from web_analysis import MAX_BYTES, InvalidClip, analyze
+    from cloud.web_analysis import MAX_BYTES, InvalidClip, analyze
 
     def update(label, percent):
         jobs[job_id] = state(label, percent)

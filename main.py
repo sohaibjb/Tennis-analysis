@@ -39,7 +39,7 @@ def parse_args():
     ap.add_argument("--json", action="store_true", help="also write per-frame tracks as JSON lines")
     ap.add_argument("--device", default=None, help="cuda:0, cpu, mps (overrides config)")
     ap.add_argument("--court", default=None,
-                    help="court corners JSON from calibrate_court.py (fixed camera; replaces the keypoint model)")
+                    help="court corners JSON from tools/calibrate_court.py (fixed camera; replaces the keypoint model)")
     return ap.parse_args()
 
 
@@ -76,7 +76,7 @@ def build_models(cfg, device, court_json=None):
             f"[setup] court keypoint weights not found: {k['weights']}\n"
             "  Either put your ResNet50 keypoint model there (see weights/README.txt),\n"
             "  or, for a fixed camera, click the 4 court corners once:\n"
-            "    python calibrate_court.py --source <video>\n"
+            "    python -m tools.calibrate_court --source <video>\n"
             "    python main.py --source <video> --court runs/<video>_court.json")
     return players, ball, kps
 

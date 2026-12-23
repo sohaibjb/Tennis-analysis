@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong><a href="https://rallyscope.vercel.app/">Open the live web app</a></strong> ·
-  <a href="MODAL_SETUP.md">Setup guide</a>
+  <a href="#1-install">Local setup</a>
 </p>
 
 Replay a tennis rally, follow both players on the court map, and jump to individual shots to compare speed and distance.
@@ -61,7 +61,7 @@ On a server without a screen, replace `opencv-python` with `opencv-python-headle
   (downloaded on first run; classes `person` and `sports ball`). A warning is printed.
 - Missing keypoint weights: for a fixed camera, click the 4 court corners once:
   ```bash
-  python calibrate_court.py --source input_videos/match.mp4
+  python -m tools.calibrate_court --source input_videos/match.mp4
   python main.py --source input_videos/match.mp4 --court runs/match_court.json
   ```
   The overlay drawn after the 4th click lets you check the fit before saving.
@@ -147,6 +147,27 @@ the results with the truth. It also writes `runs/synthetic_annotated.mp4`. Typic
 - Three models per frame need a GPU for real time. On a fixed camera set `keypoints.every_n_frames: 15` (the court doesn't move), use `half: true` on CUDA, and lower `imgsz` if needed.
 - `--realtime` always processes the newest camera frame, so the output never falls behind the live feed.
 
+## Tools and deployment
+
+Run commands from the repository root, next to `config.yaml`.
+
+```bash
+# Compare ball detection settings and inspect sample frames in runs/ball_check/
+python -m tools.check_ball --source input_videos/match.mp4
+
+# Calibrate a fixed camera and use the saved corners
+python -m tools.calibrate_court --source input_videos/match.mp4
+python main.py --source input_videos/match.mp4 --court runs/match_court.json
+```
+
+For the hosted app, Vercel uses `web/` as its project root. See [the environment template](web/.env.example) for the connection settings. Run the following commands from the repository root using Python with the Modal SDK installed.
+
+```bash
+python -m cloud.deploy_modal --check      # verify local model files offline
+python -m cloud.deploy_modal              # upload models and deploy on CPU
+python -m cloud.deploy_modal --code-only  # reuse models already in Modal
+```
+
 ## Project layout
 
 ```
@@ -158,7 +179,11 @@ tennis/analysis.py      player selection, ball gap filling, speed/distance, hit 
 tennis/pipeline.py      streaming pipeline with the look-back buffer
 tennis/drawing.py       annotations, mini court, stats panel
 tennis/video_io.py      file / webcam / stream input, mp4 output
-calibrate_court.py      click 4 court corners (fixed camera, no keypoint model needed)
+tools/                  court calibration and ball detection diagnostics
+cloud/                  Modal deployment, worker and web video processing
+web/                    Next.js dashboard and upload API
+weights/                model file instructions and local weights
+demo/                   README preview and annotated clip
 training/               train_yolo.py (players, ball), train_keypoints.py (court), README.md
 tests/synthetic_check.py  end-to-end check with ground truth, no weights needed
 ```

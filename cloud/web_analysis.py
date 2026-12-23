@@ -6,14 +6,18 @@ import math
 import os
 from pathlib import Path
 import subprocess
+import sys
 import time
 
 import yaml
 
+ROOT = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+
 from main import Annotator, TennisPipeline, VideoSource, build_models
 from tennis.analysis import FAR, NEAR
 
-ROOT = Path(__file__).resolve().parent
 MAX_SECONDS = 300
 MAX_BYTES = 250 * 1024 ** 2
 

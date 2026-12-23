@@ -13,7 +13,7 @@ You can run the project before you have all three:
 
 - No keypoint weights:
     a) Fixed camera: click the 4 court corners once
-         python calibrate_court.py --source input_videos\match.mp4
+         python -m tools.calibrate_court --source input_videos\match.mp4
          python main.py --source input_videos\match.mp4 --court runs\match_court.json
     b) Use a public ResNet50 court model with the same format, e.g. the "tennis court key point
        model" linked in the README of github.com/abdullahtarek/tennis_analysis. Save it here as

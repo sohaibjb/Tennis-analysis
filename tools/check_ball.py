@@ -1,6 +1,6 @@
 """Diagnose ball detection on your video: which model is used, and which settings find the ball.
 
-  python check_ball.py --source input_videos/vid1.mp4
+  python -m tools.check_ball --source input_videos/vid1.mp4
 
 Samples frames across the video, runs the ball model at several image sizes and confidence
 thresholds, prints how often a ball is found, and saves annotated sample frames to
@@ -9,11 +9,15 @@ runs/ball_check/ so you can see what the model picked.
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 import cv2
 import numpy as np
 import yaml
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
 def main():

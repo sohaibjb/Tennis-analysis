@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, CircleAlert, CloudUpload, FileVideo, LockKeyhole, Play, X } from "lucide-react";
 import type { Match } from "../lib/match";
 import { MAX_BYTES } from "../lib/cloud";
+import { LocalSetup } from "./local-setup";
 
 type Progress = { stage: string; progress: number };
 type Result = Progress & Match & { status: string; upload: string; ticket: string; error?: string };
@@ -123,7 +124,7 @@ export default function Upload({ connected, onDone, onDemo, onBusy }: {
 
   return <>
     <h2 id="dialog-heading">Analyze a video</h2>
-    <p>Choose a steady, wide shot with both players in view.</p>
+    <p>Start with 5–15 seconds of original footage. Keep the camera steady and both baselines in view.</p>
     {progress ? <div className="working" role="status">
       <div className="flex justify-between"><strong>{progress.stage}</strong><span>{progress.progress}%</span></div>
       <progress max={100} value={progress.progress} />
@@ -136,8 +137,10 @@ export default function Upload({ connected, onDone, onDemo, onBusy }: {
           onDrop={e => { e.preventDefault(); setOver(false); select(e.dataTransfer.files[0]); }}>
           {file ? <FileVideo size={32}/> : <CloudUpload size={32}/>}
           <strong>{file ? file.name : "Drop your video here or browse"}</strong>
-          <span>{file ? (file.size / 1024 ** 2).toFixed(1) + " MB · Click to replace" : "MP4 · Up to 250 MB · 5 min · 1080p"}</span>
+          {file && <span>{(file.size / 1024 ** 2).toFixed(1)} MB · Click to replace</span>}
+          <span>Landscape MP4 · Up to 250 MB · 5 min · 1080p · 60 fps</span>
         </button>
+        <p className="tracking-note"><strong>Why tracking can miss shots</strong> To reduce processing time, the demo scales frames to 640 pixels on the long side for ball detection. A small or blurred ball can disappear at that size, affecting shot counts and speed estimates.</p>
         {connected ? <>
           <label className="key-label"><LockKeyhole size={15}/> Analysis key
             <input type="password" placeholder="Enter your access key" value={key} onChange={e => setKey(e.target.value)} autoComplete="off"/>
@@ -153,6 +156,7 @@ export default function Upload({ connected, onDone, onDemo, onBusy }: {
         </button>
       </div>
       {pending.current && <button className="reset" onClick={() => { pending.current = null; setFile(undefined); setError(""); }}><X size={14}/>Start over</button>}
+      {!pending.current && <LocalSetup />}
     </>}
   </>;
 }

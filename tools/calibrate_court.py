@@ -1,7 +1,7 @@
 """Click the 4 court corners once, so a fixed-camera video can be analysed without a keypoint model.
 
-  python calibrate_court.py --source input_videos/match.mp4
-  python calibrate_court.py --source input_videos/match.mp4 --frame 300     # pick a frame with a clear court
+  python -m tools.calibrate_court --source input_videos/match.mp4
+  python -m tools.calibrate_court --source input_videos/match.mp4 --frame 300     # pick a frame with a clear court
 
 Click the outer (doubles) corners in this order:
   1  far-left     2  far-right     3  near-left     4  near-right
@@ -11,16 +11,20 @@ Keys:  Enter / s = save    r = start again    q / Esc = quit without saving
 Then run:  python main.py --source input_videos/match.mp4 --court runs/match_court.json
 
 On a machine without a display, read the corner pixels from a screenshot and pass them directly:
-  python calibrate_court.py --source match.mp4 --corners 575,305 1340,305 285,860 1630,860
+  python -m tools.calibrate_court --source match.mp4 --corners 575,305 1340,305 285,860 1630,860
 """
 from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import cv2
 import numpy as np
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tennis.court import COURT_KEYPOINTS_M, COURT_LINES_M, NET_LINE_M
 

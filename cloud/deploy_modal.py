@@ -10,7 +10,10 @@ from pathlib import Path
 
 import modal
 
-from modal_worker import ROOT, VOLUME
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from cloud.modal_worker import ROOT, VOLUME
 
 
 def upload_model(volume, path: Path, replace: bool):
@@ -39,7 +42,7 @@ def upload_model(volume, path: Path, replace: bool):
         except (modal.exception.ConnectionError, socket.gaierror) as exc:
             if attempt == 2:
                 raise SystemExit(f"Modal connection failed while uploading {path.name}: {exc}. "
-                                 "Check your network and rerun deploy_modal.py to resume.") from None
+                                 "Check your network and rerun python -m cloud.deploy_modal to resume.") from None
             delay = 3 * (attempt + 1)
             print(f"Connection interrupted ({exc}). Retrying in {delay}s.", flush=True)
             time.sleep(delay)
@@ -68,11 +71,11 @@ def main():
             upload_model(volume, path, args.replace)
     device = "L4" if args.gpu else "cpu"
     print(f"Deploying the Modal worker on {device}...", flush=True)
-    result = subprocess.run([sys.executable, "-m", "modal", "deploy", "modal_worker.py"], cwd=ROOT,
+    result = subprocess.run([sys.executable, "-m", "modal", "deploy", "-m", "cloud.modal_worker"], cwd=ROOT,
                             env={**os.environ, "TENNIS_WORKER_DEVICE": device})
     if result.returncode:
         raise SystemExit("Worker deployment failed. After fixing the error above, "
-                         "rerun deploy_modal.py --code-only to deploy on CPU with the uploaded models.")
+                         "rerun python -m cloud.deploy_modal --code-only to deploy on CPU with the uploaded models.")
 
 
 if __name__ == "__main__":
